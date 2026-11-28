@@ -2,6 +2,7 @@ const LOGGING_ON = false;
 
 const CHARACTERISTICS = {
     'On': 'ON',
+    'ConfiguredName': 'CONFIGUREDNAME',
     'CurrentPosition': 'CURRENTPOSITION',
     'TargetPosition': 'TARGETPOSITION',
     'PositionState': {
@@ -58,6 +59,21 @@ class SwitchServiceMock {
         };
     }
 
+    addOptionalCharacteristic(characteristic) {
+        if (!this.characteristics[characteristic]) {
+            this.characteristics[characteristic] = new MockCharacteristic();
+        }
+
+        return this;
+    }
+
+    setCharacteristic(characteristic, value) {
+        this.addOptionalCharacteristic(characteristic);
+        this.characteristics[characteristic].updateValue(value);
+
+        return this;
+    }
+
     getCharacteristic(characteristic) {
         return this.characteristics[characteristic];
     }
@@ -94,6 +110,9 @@ let api = {
             'Switch': SwitchServiceMock,
             'WindowCovering': WindowCoveringMock
         }
+    },
+    'user': {
+        storagePath: jest.fn(() => './')
     }
 };
 

@@ -11,7 +11,7 @@ jest.mock('pigpio');
 jest.mock('homebridge');
 
 // Need to mock timers for the admin buttons that switch off after X ms
-jest.useFakeTimers();
+jest.useFakeTimers({ legacyFakeTimers: true });
 jest.spyOn(global, 'setTimeout');
 
 describe("Testing Button Accessory", () => {
@@ -69,5 +69,20 @@ describe("Testing Button Accessory", () => {
         service.getCharacteristic(api.hap.Characteristic.On).get().then(data => {
             expect(data).toEqual(false);
         });
+    });
+
+    test("Check Button Name", () => {
+        // Config for the accessory
+        const config = {
+            "id": 99105,
+            "name": "Test",
+            "adminMode": true
+        };
+
+        // Create the accessory
+        let service = new ButtonAccessory('Test Down', 'Down', log, config, api);
+
+        // Expect the button name to be exposed for the Home app
+        expect(service.getCharacteristic(api.hap.Characteristic.ConfiguredName).value).toEqual('Down');
     });
 });
