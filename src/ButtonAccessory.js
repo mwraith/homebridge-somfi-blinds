@@ -42,6 +42,14 @@ export default class ButtonAccessory {
 
         // Register a switch service
         this.service = new this.api.hap.Service.Switch(name, button);
+
+        // Show the button name (Up/Down/My/Prog) in the iOS Home app. Recent iOS versions
+        // ignore the service name of secondary services unless ConfiguredName is set,
+        // so all admin buttons otherwise appear with the accessory name only.
+        if (this.api.hap.Characteristic.ConfiguredName) {
+            this.service.addOptionalCharacteristic(this.api.hap.Characteristic.ConfiguredName);
+            this.service.setCharacteristic(this.api.hap.Characteristic.ConfiguredName, button);
+        }
 			
         // Bind functions to manage events
         this.service.getCharacteristic(this.api.hap.Characteristic.On)

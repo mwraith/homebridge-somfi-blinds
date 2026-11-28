@@ -70,4 +70,19 @@ describe("Testing Button Accessory", () => {
             expect(data).toEqual(false);
         });
     });
+
+    test("Check Button Name", () => {
+        // Config for the accessory
+        const config = {
+            "id": 99105,
+            "name": "Test",
+            "adminMode": true
+        };
+
+        // Create the accessory
+        let service = new ButtonAccessory('Test Down', 'Down', log, config, api);
+
+        // Expect the button name to be exposed for the Home app
+        expect(service.getCharacteristic(api.hap.Characteristic.ConfiguredName).value).toEqual('Down');
+    });
 });

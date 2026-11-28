@@ -2,6 +2,7 @@ const LOGGING_ON = false;
 
 const CHARACTERISTICS = {
     'On': 'ON',
+    'ConfiguredName': 'CONFIGUREDNAME',
     'CurrentPosition': 'CURRENTPOSITION',
     'TargetPosition': 'TARGETPOSITION',
     'PositionState': {
@@ -56,6 +57,21 @@ class SwitchServiceMock {
         this.characteristics = {
             'ON': new MockCharacteristic()
         };
+    }
+
+    addOptionalCharacteristic(characteristic) {
+        if (!this.characteristics[characteristic]) {
+            this.characteristics[characteristic] = new MockCharacteristic();
+        }
+
+        return this;
+    }
+
+    setCharacteristic(characteristic, value) {
+        this.addOptionalCharacteristic(characteristic);
+        this.characteristics[characteristic].updateValue(value);
+
+        return this;
     }
 
     getCharacteristic(characteristic) {
